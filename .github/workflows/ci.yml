@@ -90,6 +90,7 @@ jobs:
         with:
           prefix-key: test
       - uses: taiki-e/install-action@nextest
+      - run: cargo fetch --locked
       - run: cargo nextest run --workspace --exclude ferrum -j 2
       - run: cargo nextest run -p ferrum -j 2
       - run: cargo test --workspace --doc
