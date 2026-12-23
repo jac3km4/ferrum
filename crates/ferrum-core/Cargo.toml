@@ -1,0 +1,23 @@
+[package]
+name = "ferrum-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_camera = { workspace = true }
+bevy_ecs = { workspace = true }
+bevy_math = { workspace = true }
+bevy_reflect = { workspace = true }
+bevy_state = { workspace = true }
+bevy_time = { workspace = true }
+bevy_transform = { workspace = true }
+bitflags = { workspace = true }
+compact_str = { workspace = true }
+glam = { workspace = true }
+serde = { workspace = true }

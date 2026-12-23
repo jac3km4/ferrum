@@ -1,0 +1,133 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/ferrum-core",
+    "crates/ferrum-vfs",
+    "crates/ferrum-assets",
+    "crates/ferrum-world",
+    "crates/ferrum-kinematics",
+    "crates/ferrum-animation",
+    "crates/ferrum-render",
+    "crates/ferrum-audio",
+    "crates/ferrum-dmusic",
+    "crates/ferrum-ui",
+    "crates/ferrum-vm",
+    "crates/ferrum-scripting",
+    "crates/ferrum-save",
+    "crates/ferrum-testkit",
+    "crates/ferrum",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.97"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "warn"
+module_name_repetitions = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+too_many_lines = "allow"
+must_use_candidate = "allow"
+return_self_not_must_use = "allow"
+needless_pass_by_value = "allow"
+type_complexity = "allow"
+missing_errors_doc = "allow"
+
+[workspace.dependencies]
+# Internal workspace crates
+ferrum-core = { path = "crates/ferrum-core" }
+ferrum-vfs = { path = "crates/ferrum-vfs" }
+ferrum-assets = { path = "crates/ferrum-assets" }
+ferrum-world = { path = "crates/ferrum-world" }
+ferrum-kinematics = { path = "crates/ferrum-kinematics" }
+ferrum-animation = { path = "crates/ferrum-animation" }
+ferrum-render = { path = "crates/ferrum-render" }
+ferrum-audio = { path = "crates/ferrum-audio" }
+ferrum-dmusic = { path = "crates/ferrum-dmusic" }
+ferrum-ui = { path = "crates/ferrum-ui" }
+ferrum-vm = { path = "crates/ferrum-vm" }
+ferrum-scripting = { path = "crates/ferrum-scripting" }
+ferrum-save = { path = "crates/ferrum-save" }
+
+# Bevy 0.20 (trimmed feature collections for fast builds and small binaries)
+bevy = { version = "0.20.1", default-features = false, features = [
+    "default_app",
+    "std",
+    "multi_threaded",
+    "bevy_winit",
+    "x11",
+    "default_font",
+    "sysinfo_plugin",
+    "3d_api",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "bevy_anti_alias",
+    "bevy_post_process",
+    "bevy_gizmos_render",
+    "ui_bevy_render",
+    "bevy_world_serialization",
+    "serialize",
+] }
+bevy_anti_alias = { version = "0.20.1", default-features = false }
+bevy_app = { version = "0.20.1", default-features = false }
+bevy_asset = { version = "0.20.1", default-features = false }
+bevy_camera = { version = "0.20.1", default-features = false }
+bevy_color = { version = "0.20.1", default-features = false }
+bevy_core_pipeline = { version = "0.20.1", default-features = false }
+bevy_ecs = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect", "serialize"] }
+bevy_image = { version = "0.20.1", default-features = false }
+bevy_material = { version = "0.20.1", default-features = false }
+bevy_math = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect", "serialize"] }
+bevy_mesh = { version = "0.20.1", default-features = false }
+bevy_pbr = { version = "0.20.1", default-features = false }
+bevy_post_process = { version = "0.20.1", default-features = false }
+bevy_reflect = { version = "0.20.1", default-features = false, features = ["std", "glam"] }
+bevy_render = { version = "0.20.1", default-features = false }
+bevy_shader = { version = "0.20.1", default-features = false }
+bevy_state = { version = "0.20.1", default-features = false, features = ["std", "bevy_app", "bevy_reflect"] }
+bevy_time = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect"] }
+bevy_transform = { version = "0.20.1", default-features = false, features = ["std", "bevy_reflect", "serialize"] }
+bevy_world_serialization = { version = "0.20.1", default-features = false, features = ["serialize"] }
+
+# Core math, collision, scripting, and utility crates
+glam = { version = "0.33", features = ["serde"] }
+parry3d = "0.31.1"
+mlua = { version = "0.12.3", features = ["luau", "send"] }
+bitflags = { version = "2.13", features = ["serde"] }
+compact_str = { version = "0.10", features = ["serde"] }
+smallvec = "1.15"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+futures-lite = "2.7"
+miniz_oxide = "0.9"
+wgpu-types = "30.0"
+
+[profile.dev]
+opt-level = 1
+# Line tables only: keeps backtraces useful while reducing link memory/time.
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
