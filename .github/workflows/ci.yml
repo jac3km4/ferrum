@@ -2,7 +2,15 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -12,6 +20,7 @@ env:
 jobs:
   fmt:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -21,81 +30,84 @@ jobs:
 
   clippy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: true
+      - uses: ./.github/actions/setup-linux-deps
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
-      - name: Install Linux system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev clang lld
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-
-  shader-validation:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
         with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: true
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - name: Install Linux system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev clang lld
-      - run: cargo test -p ferrum-render shader_validation
+          prefix-key: clippy
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Check minimal features on ferrum
+        run: cargo check -p ferrum --no-default-features
 
   luau-analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LUAU_LSP_VERSION: "1.71.0"
     steps:
       - uses: actions/checkout@v4
-      - name: Install luau-lsp (Luau 0.748 CLI analyzer)
+      - name: Cache luau-lsp
+        id: cache-luau-lsp
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/bin/luau-lsp
+          key: luau-lsp-${{ runner.os }}-${{ env.LUAU_LSP_VERSION }}
+      - name: Install luau-lsp (Luau CLI analyzer)
+        if: steps.cache-luau-lsp.outputs.cache-hit != 'true'
         run: |
-          curl -sSL -o luau-lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
+          mkdir -p ~/.local/bin
+          curl -fsSL -o luau-lsp.zip "https://github.com/JohnnyMorganz/luau-lsp/releases/download/${LUAU_LSP_VERSION}/luau-lsp-linux-x86_64.zip"
           unzip -q luau-lsp.zip
           chmod +x luau-lsp
-          sudo mv luau-lsp /usr/local/bin/
+          mv luau-lsp ~/.local/bin/luau-lsp
+          rm -f luau-lsp.zip
       - name: Typecheck strict Luau gameplay scripts
         run: |
+          export PATH="$HOME/.local/bin:$PATH"
           mapfile -t files < <(find scripts -name '*.luau' ! -name '*.d.luau' | sort)
           luau-lsp analyze --platform=standard --defs=scripts/types/engine.d.luau --defs=scripts/types/state.d.luau "${files[@]}"
 
-  test:
+  deny:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          swap-storage: true
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-linux-deps
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Install Linux system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev clang lld
-      - run: cargo test --workspace --exclude ferrum -j 2
-      - run: cargo test -p ferrum -j 2
+        with:
+          prefix-key: test
+      - uses: taiki-e/install-action@nextest
+      - run: cargo nextest run --workspace --exclude ferrum -j 2
+      - run: cargo nextest run -p ferrum -j 2
+      - run: cargo test --workspace --doc
+
+  cross-check:
+    name: Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: check-${{ matrix.os }}
+      - run: cargo check --workspace --all-targets

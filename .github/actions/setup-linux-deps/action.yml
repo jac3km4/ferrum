@@ -1,0 +1,28 @@
+name: Setup Linux dependencies
+description: Free runner disk space and install system packages required to build ferrum on Linux
+
+runs:
+  using: composite
+  steps:
+    - name: Free disk space
+      uses: jlumbroso/free-disk-space@v2.0.0
+      with:
+        preinstalled-runtimes: false
+        android: true
+        dotnet: true
+        haskell: true
+        large-packages: true
+        swap-storage: true
+
+    - name: Install Linux system dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          pkg-config \
+          libasound2-dev \
+          libudev-dev \
+          libxkbcommon-dev \
+          libwayland-dev \
+          clang \
+          lld
