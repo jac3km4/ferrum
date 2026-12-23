@@ -1,0 +1,36 @@
+[package]
+name = "ferrum"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["audio", "gamepad", "wayland"]
+# Opt-in fast dev links: `cargo run --features dynamic` (keep static for release/tests).
+dynamic = ["bevy/dynamic_linking"]
+audio = ["bevy/bevy_audio", "bevy/wav", "ferrum-audio/audio-output", "ferrum-audio/directmusic"]
+gamepad = ["bevy/bevy_gilrs"]
+wayland = ["bevy/wayland"]
+
+[dependencies]
+bevy = { workspace = true }
+compact_str = { workspace = true }
+ferrum-animation = { workspace = true }
+ferrum-assets = { workspace = true }
+ferrum-audio = { workspace = true }
+ferrum-core = { workspace = true }
+ferrum-kinematics = { workspace = true }
+ferrum-render = { workspace = true }
+ferrum-save = { workspace = true }
+ferrum-scripting = { workspace = true }
+ferrum-ui = { workspace = true }
+ferrum-vfs = { workspace = true }
+ferrum-world = { workspace = true }
+
+[dev-dependencies]
+bevy_time = { workspace = true }
+ferrum-testkit = { path = "../ferrum-testkit" }
