@@ -1,0 +1,22 @@
+[package]
+name = "ferrum-vfs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_asset = { workspace = true }
+bevy_ecs = { workspace = true }
+compact_str = { workspace = true }
+futures-lite = { workspace = true }
+miniz_oxide = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+ferrum-core = { workspace = true }
+ferrum-testkit = { path = "../ferrum-testkit" }

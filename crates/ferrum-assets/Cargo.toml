@@ -1,0 +1,27 @@
+[package]
+name = "ferrum-assets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_asset = { workspace = true }
+bevy_image = { workspace = true }
+bevy_mesh = { workspace = true }
+bevy_reflect = { workspace = true }
+bevy_transform = { workspace = true }
+compact_str = { workspace = true }
+ferrum-core = { workspace = true }
+glam = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+wgpu-types = { workspace = true }
+
+[dev-dependencies]
+ferrum-testkit = { path = "../ferrum-testkit" }
+ferrum-vfs = { workspace = true }
