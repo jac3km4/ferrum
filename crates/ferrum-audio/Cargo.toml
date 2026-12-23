@@ -1,0 +1,34 @@
+[package]
+name = "ferrum-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+audio-output = ["dep:bevy_audio", "dep:bevy_asset", "dep:bevy_reflect", "dep:bevy_transform", "dep:ferrum-vfs"]
+directmusic = ["dep:ferrum-dmusic", "dep:ferrum-vfs"]
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_audio = { version = "0.20.1", default-features = false, features = ["wav"], optional = true }
+bevy_asset = { workspace = true, optional = true }
+bevy_reflect = { workspace = true, optional = true }
+bevy_transform = { workspace = true, optional = true }
+bevy_ecs = { workspace = true }
+bevy_time = { workspace = true }
+compact_str = { workspace = true }
+ferrum-dmusic = { workspace = true, optional = true }
+ferrum-core = { workspace = true }
+ferrum-vfs = { workspace = true, optional = true }
+glam = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+ferrum-testkit = { path = "../ferrum-testkit" }
+ferrum-vfs = { workspace = true }
