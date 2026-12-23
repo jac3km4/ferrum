@@ -1,0 +1,42 @@
+[package]
+name = "ferrum-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_anti_alias = { workspace = true }
+bevy_app = { workspace = true }
+bevy_asset = { workspace = true }
+bevy_camera = { workspace = true }
+bevy_color = { workspace = true }
+bevy_core_pipeline = { workspace = true }
+bevy_ecs = { workspace = true }
+bevy_image = { workspace = true }
+bevy_light = { version = "0.20.1", default-features = false }
+bevy_material = { workspace = true }
+bevy_mesh = { workspace = true }
+bevy_pbr = { workspace = true }
+bevy_post_process = { workspace = true }
+bevy_reflect = { workspace = true }
+bevy_render = { workspace = true }
+bevy_shader = { workspace = true }
+bevy_time = { workspace = true }
+bevy_transform = { workspace = true }
+compact_str = { workspace = true }
+ferrum-assets = { workspace = true }
+ferrum-core = { workspace = true }
+ferrum-world = { workspace = true }
+glam = { workspace = true }
+serde = { workspace = true }
+wgpu-types = { workspace = true }
+
+[dev-dependencies]
+ferrum-testkit = { path = "../ferrum-testkit" }
+naga = { version = "30.0.2", features = ["wgsl-in"] }
+serde_json = "1"
+wesl = { version = "0.6.0", features = ["naga-ext"] }

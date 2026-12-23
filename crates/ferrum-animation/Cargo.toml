@@ -1,0 +1,25 @@
+[package]
+name = "ferrum-animation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_asset = { workspace = true }
+bevy_ecs = { workspace = true }
+bevy_mesh = { workspace = true }
+bevy_time = { workspace = true }
+bevy_transform = { workspace = true }
+compact_str = { workspace = true }
+ferrum-assets = { workspace = true }
+ferrum-core = { workspace = true }
+glam = { workspace = true }
+smallvec = { workspace = true }
+
+[dev-dependencies]
+ferrum-testkit = { path = "../ferrum-testkit" }
