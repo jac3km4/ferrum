@@ -1,0 +1,32 @@
+[package]
+name = "ferrum-scripting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy_app = { workspace = true }
+bevy_ecs = { workspace = true }
+bevy_reflect = { workspace = true }
+bevy_transform = { workspace = true }
+compact_str = { workspace = true }
+ferrum-assets = { workspace = true }
+ferrum-audio = { workspace = true }
+ferrum-core = { workspace = true }
+ferrum-kinematics = { workspace = true }
+ferrum-render = { workspace = true }
+ferrum-ui = { workspace = true }
+ferrum-vm = { workspace = true }
+ferrum-world = { workspace = true }
+glam = { workspace = true }
+mlua = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+ferrum-assets = { workspace = true }
+ferrum-testkit = { path = "../ferrum-testkit" }
+ferrum-vfs = { workspace = true }

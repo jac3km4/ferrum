@@ -1,0 +1,14 @@
+{
+  "aliases": {
+    "ai": "./ai",
+    "audio": "./audio",
+    "combat": "./combat",
+    "core": "./core",
+    "externals": "./externals",
+    "interactions": "./interactions",
+    "rules": "./rules",
+    "tests": "./tests",
+    "types": "./types",
+    "ui": "./ui"
+  }
+}
