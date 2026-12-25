@@ -1,0 +1,3 @@
+[profile.default]
+final-status-level = "flaky"
+slow-timeout = "120s"

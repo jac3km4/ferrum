@@ -81,6 +81,7 @@ Foundation
   *(Linux builds default to `clang` + `lld` via `.cargo/config.toml`)*
 - **Game Data**: An original Gothic 1 or Gothic 2: NotR installation (placed at `target/Gothic` for auto-discovery, or passed via `--game-dir`).
 - **Optional**: [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) for static type-checking `scripts/`.
+- **Optional**: [`cargo-nextest`](https://nexte.st/) (`cargo install cargo-nextest --locked`) for running the test suite.
 
 ### Building & Running
 
@@ -108,12 +109,15 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
 # Shader validation & hermetic unit/integration tests (no copyrighted assets required)
-cargo test -p ferrum-render shader_validation
-cargo test --workspace --exclude ferrum -j 2
-cargo test -p ferrum -j 2
+cargo nextest run -p ferrum-render shader_validation
+cargo nextest run --workspace --exclude ferrum
+cargo nextest run -p ferrum
+
+# Doc tests (nextest does not run doctests)
+cargo test --workspace --doc
 
 # Opt-in corpus tests (requires local Gothic data in target/Gothic or FERRUM_GOTHIC_DIR)
-cargo test --workspace -- --ignored
+cargo nextest run --workspace --run-ignored only
 
 # Strict Luau static analysis
 luau-lsp analyze --platform=standard \
